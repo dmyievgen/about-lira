@@ -1,4 +1,12 @@
 import type { Translations } from '../i18n/types';
+import { publicAssetPath } from '../constants';
+
+const galleryImages = [
+  publicAssetPath('about-lira-gallery/1.png'),
+  publicAssetPath('about-lira-gallery/2.jpg'),
+  publicAssetPath('about-lira-gallery/3.jpg'),
+  publicAssetPath('about-lira-gallery/4.jpg'),
+];
 
 export const aboutLiraPage = (t: Translations): string => `
   <section class="page page--about">
@@ -14,22 +22,22 @@ export const aboutLiraPage = (t: Translations): string => `
       <div class="gallery__stack" id="gallery-stack">
         <figure class="gallery__item" data-pos="0">
           <div class="gallery__photo">
-            <img src="/public/about-lira-gallery/1.png" alt="${t.pages.aboutLira.title} 1">
+            <img src="${galleryImages[0]}" alt="${t.pages.aboutLira.title} 1">
           </div>
         </figure>
         <figure class="gallery__item" data-pos="1">
           <div class="gallery__photo">
-            <img src="/public/about-lira-gallery/2.jpg" alt="${t.pages.aboutLira.title} 2">
+            <img src="${galleryImages[1]}" alt="${t.pages.aboutLira.title} 2">
           </div>
         </figure>
         <figure class="gallery__item" data-pos="2">
           <div class="gallery__photo">
-            <img src="/public/about-lira-gallery/3.jpg" alt="${t.pages.aboutLira.title} 3">
+            <img src="${galleryImages[2]}" alt="${t.pages.aboutLira.title} 3">
           </div>
         </figure>
         <figure class="gallery__item" data-pos="3">
           <div class="gallery__photo">
-            <img src="/public/about-lira-gallery/4.jpg" alt="${t.pages.aboutLira.title} 4">
+            <img src="${galleryImages[3]}" alt="${t.pages.aboutLira.title} 4">
           </div>
         </figure>
       </div>
