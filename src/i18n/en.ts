@@ -22,6 +22,7 @@ export const en: Translations = {
 		},
 		aboutLira: {
 			title: 'About the Lira',
+			galleryTitle: 'Some old photographs of Ukrainian lirnyky',
 			p1: 'This is a lira — an old Ukrainian musical instrument, though similar instruments are also known in other European traditions.',
 			p2: 'The lira is a string instrument related to the violin. Inside its body is a wheel, turned by a crank, which touches the strings and acts like a bow. The Ukrainian lira usually has three or four strings, two of which are drones — strings that keep a constant pitch. Because of these drones, many people find that the sound of the lira resembles a bagpipe.',
 			p3: 'The instrument is of Western European origin and is found in many European countries, each with its own local features. In English, this type of instrument is called the hurdy-gurdy. It most likely reached Ukraine during the Cossack era.',

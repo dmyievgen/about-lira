@@ -10,6 +10,7 @@ export const aboutLiraPage = (t: Translations): string => `
       <p>${t.pages.aboutLira.p5}</p>
     </div>
     <section class="gallery archive-panel" aria-label="${t.pages.aboutLira.title}">
+      <h2 class="page-text__label gallery__label">${t.pages.aboutLira.galleryTitle}</h2>
       <div class="gallery__stack" id="gallery-stack">
         <figure class="gallery__item" data-pos="0">
           <div class="gallery__photo">

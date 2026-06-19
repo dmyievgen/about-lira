@@ -433,6 +433,14 @@ a {
   }
 }
 
+.gallery__label {
+  padding: 0 18px;
+
+  @media (min-width: $bp-desktop) {
+    padding: 0 26px;
+  }
+}
+
 .gallery__stack {
   display: flex;
   gap: 14px;
@@ -681,6 +689,11 @@ a {
       height: 210px;
     }
   }
+
+  .gallery__label {
+    padding: 0 16px;
+  }
+
   .gallery__controls {
     gap: 8px;
     padding: 0 16px;
