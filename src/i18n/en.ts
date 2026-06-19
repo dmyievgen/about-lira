@@ -1,49 +1,47 @@
 import type { Translations } from './types';
 
 export const en: Translations = {
-  nav: {
-    home: 'About the performer',
-    aboutLira: 'About Lira',
-    donate: 'Donate',
-    contact: 'Contact',
-  },
-  pages: {
-    home: {
-      title: 'About the performer',
-      bio1: 'I am Ievgen Dmytrychenko — an IT specialist and an amateur musician. I have played different kinds of music, but in recent years I have focused my efforts on Ukrainian traditional music.',
-      bio2: 'For many years he studied the practice of sopilka and hurdy-gurdy in the Dnipro region, undertaking around a dozen field expeditions to Poltava, Sumy, Cherkasy and other areas in search of the last non-stage sopilka players and their instruments.',
-      bio3: 'I started playing the lira in 2025.',
-      bio4: 'As much as possible, I strive to bring the sound of songs and music closer to the sonic ideal of the lira players of the past — free from external influences of modern musical genres.',
-      ideaTitle: 'Creative plans:',
-      idea1: 'to reproduce the sound of historic lira players as authentically as possible;',
-      idea2: 'to promote conservative performance of traditional lira music;',
-      idea3: 'to integrate this music into contemporary urban spaces through street performance.',
-      genres: 'The genres I focus on: Cossack psalms (dumas), psalms, lyrical songs accompanied by the lira, dances, and free improvisations.',
-    },
-    aboutLira: {
-      title: 'About Lira',
-      p1: 'Before you is the lira — an old Ukrainian (and not only Ukrainian), musical instrument.',
-      p2: 'The lira is a string instrument related to the violin. Inside the body there is a wheel that is turned by a hand crank and touches the strings, acting as a bow. The Ukrainian lira has three or four strings, two of which are drones — strings that do not change pitch. It is thanks to the drones that the sound of the lira reminds many people of a bagpipe.',
-      p3: 'The instrument has Western European origins and is found in many European countries, each with its own characteristics. In English this instrument is called the hurdy-gurdy. It most likely came to Ukraine during the Cossack era.',
-      p4: 'By the 19th century the lira was found mainly among wandering blind elders — lira players (lirnyki), who were the "colleagues" of the more famous Ukrainian singers — kobzari.',
-      p5: 'My instrument, specifically, is a modern creation made while preserving the features of the traditional Ukrainian lira.',
-    },
-    donate: {
-      title: 'Donate',
-      p1: 'If you would like to support the author with a donation, you can do so through the following services:',
-      p2: 'PayPal',
-      p3: 'MONOBANKA',
-    },
-    contact: {
-      title: 'Contact',
-      p1: 'Contact:',
-      p2: 'Instagram',
-      p3: 'Email',
-      copy: 'Copy email',
-      copied: 'Copied',
-    },
-  },
-  test: `this is
-a text
-paragraph`,
+	nav: {
+		home: 'About Performer',
+		aboutLira: 'About Lira',
+		donate: 'Donate',
+		contact: 'Contact',
+	},
+	pages: {
+		home: {
+			title: 'About the Performer',
+			bio1: 'I am Ievgen Dmytrychenko — an IT specialist and amateur musician. I have played various kinds of music, but in recent years I have focused on Ukrainian traditional music.',
+			bio2: 'For many years, I studied the living tradition of the sopilka and the hurdy-gurdy in the Dnipro Ukraine region. I undertook around a dozen field trips to the Poltava, Sumy, Cherkasy, and other regions in search of the last non-stage sopilka players and their instruments.',
+			bio3: 'I began playing the lira in 2025.',
+			bio4: 'As far as possible, I strive to bring the sound of these songs and melodies closer to the sound ideal of the lirnyky of the past — without the external influence of modern musical genres.',
+			ideaTitle: 'Creative plans:',
+			idea1: 'to recreate the sound of the music of historical lirnyky as authentically as possible;',
+			idea2: 'to promote a conservative approach to performing traditional lira music;',
+			idea3: 'to bring this music into contemporary urban space through street performance.',
+			genres: 'The genres I focus on are Cossack psalms / dumas, psalms, lyrical songs accompanied by the lira, dances, and free improvisations.',
+		},
+		aboutLira: {
+			title: 'About the Lira',
+			p1: 'This is a lira — an old Ukrainian musical instrument, though similar instruments are also known in other European traditions.',
+			p2: 'The lira is a string instrument related to the violin. Inside its body is a wheel, turned by a crank, which touches the strings and acts like a bow. The Ukrainian lira usually has three or four strings, two of which are drones — strings that keep a constant pitch. Because of these drones, many people find that the sound of the lira resembles a bagpipe.',
+			p3: 'The instrument is of Western European origin and is found in many European countries, each with its own local features. In English, this type of instrument is called the hurdy-gurdy. It most likely reached Ukraine during the Cossack era.',
+			p4: 'By the 19th century, the lira was recorded mainly among wandering blind singers — the lirnyky — who were the counterparts of the better-known Ukrainian epic singers, the kobzari.',
+			p5: 'My own instrument is a modern one, built while preserving the characteristic features of the traditional Ukrainian lira.',
+		},
+		donate: {
+			title: 'Donate',
+			p1: 'If you would like to support my work with a donation, you can do so through the following services:',
+			p2: 'PayPal',
+			p3: 'MONOBANKA',
+		},
+		contact: {
+			title: 'Contact',
+			p1: 'Contact:',
+			p2: 'Instagram',
+			p3: 'Email',
+			copy: 'Copy email',
+			copied: 'Copied',
+		},
+	},
+	test: `this is a text paragraph`,
 };
