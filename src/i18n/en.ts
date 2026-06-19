@@ -31,12 +31,14 @@ export const en: Translations = {
     donate: {
       title: 'Donate',
       p1: 'If you would like to support the author with a donation, you can do so through the following services:',
+      p2: 'PayPal',
+      p3: 'MONOBANKA',
     },
     contact: {
       title: 'Contact',
       p1: 'Contact:',
-      p2: '',
-      p3: '',
+      p2: 'Instagram',
+      p3: 'Email',
     },
   },
   test: `this is

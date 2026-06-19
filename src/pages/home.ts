@@ -1,15 +1,24 @@
 import type { Translations } from '../i18n/types';
 
 export const homePage = (t: Translations): string => `
-  <p>${t.pages.home.bio1}</p>
-  <p>${t.pages.home.bio2}</p>
-  <p>${t.pages.home.bio3}</p>
-  <p>${t.pages.home.bio4}</p>
-  <p>${t.pages.home.ideaTitle}</p>
-  <ul>
-    <li>${t.pages.home.idea1}</li>
-    <li>${t.pages.home.idea2}</li>
-    <li>${t.pages.home.idea3}</li>
-  </ul>
-  <p>${t.pages.home.genres}</p>
+  <section class="page page--home">
+    <div class="home-hero archive-panel">
+      <figure class="home-hero__photo document-photo">
+        <img src="/public/homepage/me.png" alt="${t.pages.home.title}">
+      </figure>
+      <div class="home-hero__text page-text">
+        <p>${t.pages.home.bio1}</p>
+        <p>${t.pages.home.bio2}</p>
+        <p>${t.pages.home.bio3}</p>
+        <p>${t.pages.home.bio4}</p>
+        <p class="page-text__label">${t.pages.home.ideaTitle}</p>
+        <ul>
+          <li>${t.pages.home.idea1}</li>
+          <li>${t.pages.home.idea2}</li>
+          <li>${t.pages.home.idea3}</li>
+        </ul>
+        <p>${t.pages.home.genres}</p>
+      </div>
+    </div>
+  </section>
 `;

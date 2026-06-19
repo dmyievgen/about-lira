@@ -31,12 +31,14 @@ export const uk: Translations = {
     donate: {
       title: 'Донат',
       p1: 'Якщо бажаєте підтримати автора донатом, можете зробити це через такі сервіси:',
+      p2: 'PayPal',
+      p3: 'MONOБАНКА',
     },
     contact: {
       title: 'Контакти',
       p1: 'Контакти:',
-      p2: '',
-      p3: '',
+      p2: 'Instagram',
+      p3: 'Email',
     },
   },
   test: `це

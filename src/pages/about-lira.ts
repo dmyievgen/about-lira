@@ -1,9 +1,51 @@
 import type { Translations } from '../i18n/types';
 
 export const aboutLiraPage = (t: Translations): string => `
-  <p>${t.pages.aboutLira.p1}</p>
-  <p>${t.pages.aboutLira.p2}</p>
-  <p>${t.pages.aboutLira.p3}</p>
-  <p>${t.pages.aboutLira.p4}</p>
-  <p>${t.pages.aboutLira.p5}</p>
+  <section class="page page--about">
+    <div class="archive-panel page-text">
+      <p>${t.pages.aboutLira.p1}</p>
+      <p>${t.pages.aboutLira.p2}</p>
+      <p>${t.pages.aboutLira.p3}</p>
+      <p>${t.pages.aboutLira.p4}</p>
+      <p>${t.pages.aboutLira.p5}</p>
+    </div>
+    <section class="gallery archive-panel" aria-label="${t.pages.aboutLira.title}">
+      <div class="gallery__stack" id="gallery-stack">
+        <figure class="gallery__item" data-pos="0">
+          <div class="gallery__photo">
+            <img src="/public/about-lira-gallery/1.png" alt="${t.pages.aboutLira.title} 1">
+          </div>
+        </figure>
+        <figure class="gallery__item" data-pos="1">
+          <div class="gallery__photo">
+            <img src="/public/about-lira-gallery/2.jpg" alt="${t.pages.aboutLira.title} 2">
+          </div>
+        </figure>
+        <figure class="gallery__item" data-pos="2">
+          <div class="gallery__photo">
+            <img src="/public/about-lira-gallery/3.jpg" alt="${t.pages.aboutLira.title} 3">
+          </div>
+        </figure>
+        <figure class="gallery__item" data-pos="3">
+          <div class="gallery__photo">
+            <img src="/public/about-lira-gallery/4.jpg" alt="${t.pages.aboutLira.title} 4">
+          </div>
+        </figure>
+      </div>
+      <div class="gallery__controls">
+        <button class="gallery__btn" type="button" data-gallery-prev aria-label="Previous image">&lt;</button>
+        <div class="gallery__dots" aria-label="Gallery navigation">
+          <button class="gallery__dot is-active" type="button" data-gallery-dot="0">01</button>
+          <button class="gallery__dot" type="button" data-gallery-dot="1">02</button>
+          <button class="gallery__dot" type="button" data-gallery-dot="2">03</button>
+          <button class="gallery__dot" type="button" data-gallery-dot="3">04</button>
+        </div>
+        <button class="gallery__btn" type="button" data-gallery-next aria-label="Next image">&gt;</button>
+      </div>
+      <div class="gallery-modal" data-gallery-modal hidden>
+        <button class="gallery-modal__close" type="button" data-gallery-close aria-label="Close image">×</button>
+        <img class="gallery-modal__image" src="" alt="">
+      </div>
+    </section>
+  </section>
 `;
