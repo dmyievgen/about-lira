@@ -237,6 +237,13 @@ a {
   background: rgba(255, 255, 255, 0.24);
 }
 
+.contact-list__value-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
 .contact-list__label {
   font-family: $font-ui;
   font-size: 0.72rem;
@@ -253,6 +260,66 @@ a {
   &:hover {
     text-decoration: underline;
   }
+}
+
+.contact-copy {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  flex: 0 0 34px;
+  margin-left: 4px;
+  border: 1px solid $color-border-strong;
+  background: $color-panel;
+  color: $color-text;
+  cursor: pointer;
+  transition: background-color 0.18s ease, color 0.18s ease, transform 0.18s ease;
+
+  &:hover {
+    background: $color-text;
+    color: $color-panel;
+    transform: translateY(-1px);
+  }
+
+  &:focus-visible {
+    outline: 2px solid $color-border-strong;
+    outline-offset: 2px;
+  }
+
+  svg {
+    width: 16px;
+    height: 16px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.7;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+}
+
+.contact-copy__tooltip {
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% + 8px);
+  transform: translate(-50%, 6px);
+  padding: 4px 8px;
+  border: 1px solid $color-border-strong;
+  background: $color-text;
+  color: $color-panel;
+  font-family: $font-ui;
+  font-size: 0.62rem;
+  letter-spacing: 0.06em;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.18s ease, transform 0.18s ease;
+}
+
+.contact-copy[data-copied='true'] .contact-copy__tooltip {
+  opacity: 1;
+  transform: translate(-50%, 0);
 }
 
 .donate-links {

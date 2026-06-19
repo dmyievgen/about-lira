@@ -11,7 +11,21 @@ export const contactPage = (t: Translations): string => `
         </p>
         <p class="contact-list__item">
           <span class="contact-list__label">${t.pages.contact.p3}</span>
-          <a class="contact-list__value" href="mailto:${email}">${email}</a>
+          <span class="contact-list__value-group">
+            <a class="contact-list__value" href="mailto:${email}">${email}</a>
+            <button
+              class="contact-copy"
+              type="button"
+              data-copy-email="${email}"
+              aria-label="${t.pages.contact.copy}"
+            >
+              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <rect x="9" y="9" width="10" height="11" rx="1.5"></rect>
+                <path d="M7 15H6a1 1 0 0 1-1-1V5.5A1.5 1.5 0 0 1 6.5 4h8A1.5 1.5 0 0 1 16 5.5V7"></path>
+              </svg>
+              <span class="contact-copy__tooltip" data-copy-tooltip role="status" aria-live="polite">${t.pages.contact.copied}</span>
+            </button>
+          </span>
         </p>
       </div>
     </div>

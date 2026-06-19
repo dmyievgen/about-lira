@@ -1,6 +1,7 @@
 import type { Translations } from './i18n/types';
 import { getTranslations, toggleLang } from './i18n';
 import { renderHeader } from './components/header';
+import { initContactActions } from './contact-actions';
 import { initGallery } from './gallery';
 import { homePage } from './pages/home';
 import { aboutLiraPage } from './pages/about-lira';
@@ -10,6 +11,7 @@ import { contactPage } from './pages/contact';
 type PageRenderer = (t: Translations) => string;
 
 let teardownGallery: (() => void) | null = null;
+let teardownContactActions: (() => void) | null = null;
 
 const routes: Record<string, PageRenderer> = {
   '/': homePage,
@@ -54,6 +56,8 @@ export const navigate = (path: string): void => {
 };
 
 export const render = (): void => {
+  teardownContactActions?.();
+  teardownContactActions = null;
   teardownGallery?.();
   teardownGallery = null;
 
@@ -83,5 +87,6 @@ export const render = (): void => {
     render();
   });
 
+  teardownContactActions = initContactActions();
   teardownGallery = initGallery();
 };

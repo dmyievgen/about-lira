@@ -37,6 +37,8 @@ export type Translations = {
       p1: string;
       p2: string;
       p3: string;
+      copy: string;
+      copied: string;
     };
   };
   test: string;
