@@ -190,14 +190,9 @@ a {
   @media (min-width: $bp-desktop) {
     padding: 26px;
   }
-}
+} 
 
 .page-text {
-  p,
-  ul {
-    max-width: 72ch;
-  }
-
   p + p,
   p + ul,
   ul + p {

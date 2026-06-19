@@ -59,6 +59,8 @@ const initGallery = (): (() => void) | null => {
   let isDragging = false;
   let suppressClick = false;
   let isModalOpen = false;
+  let resizeFrame: number | null = null;
+  let scrollSettleTimer: number | null = null;
 
   const hideModal = (): void => {
     isModalOpen = false;
@@ -68,17 +70,53 @@ const initGallery = (): (() => void) | null => {
 
   const getCenteredLeft = (index: number): number => {
     const item = items[index];
-    return item.offsetLeft - (stack.clientWidth - item.clientWidth) / 2;
+    return Math.round(item.offsetLeft - (stack.clientWidth - item.clientWidth) / 2);
+  };
+
+  const getStableRenderedIndex = (index: number): number => {
+    if (index < realStartIndex) {
+      return index + total;
+    }
+
+    if (index >= realStartIndex + total) {
+      return index - total;
+    }
+
+    return index;
+  };
+
+  const recenterCurrent = (): void => {
+    currentRenderedIndex = realStartIndex + current;
+    stack.scrollTo({
+      left: getCenteredLeft(currentRenderedIndex),
+      behavior: 'auto',
+    });
+    update();
   };
 
   const normalizeLoopPosition = (): void => {
-    if (currentRenderedIndex < realStartIndex) {
-      currentRenderedIndex += total;
-      stack.scrollLeft = getCenteredLeft(currentRenderedIndex);
-    } else if (currentRenderedIndex >= realStartIndex + total) {
-      currentRenderedIndex -= total;
+    const stableIndex = getStableRenderedIndex(currentRenderedIndex);
+
+    if (stableIndex !== currentRenderedIndex) {
+      currentRenderedIndex = stableIndex;
       stack.scrollLeft = getCenteredLeft(currentRenderedIndex);
     }
+  };
+
+  const clearScrollSettleTimer = (): void => {
+    if (scrollSettleTimer !== null) {
+      window.clearTimeout(scrollSettleTimer);
+      scrollSettleTimer = null;
+    }
+  };
+
+  const scheduleScrollSettle = (): void => {
+    clearScrollSettleTimer();
+    scrollSettleTimer = window.setTimeout(() => {
+      scrollSettleTimer = null;
+      normalizeLoopPosition();
+      update();
+    }, 90);
   };
 
   const update = (): void => {
@@ -99,12 +137,15 @@ const initGallery = (): (() => void) | null => {
       return currentDistance < closestDistance ? index : closestIndex;
     }, 0);
 
-    if (nextIndex !== currentRenderedIndex) {
+    const nextCurrent = Number(items[nextIndex].dataset.galleryIndex ?? '0');
+
+    if (nextIndex !== currentRenderedIndex || nextCurrent !== current) {
       currentRenderedIndex = nextIndex;
-      current = Number(items[currentRenderedIndex].dataset.galleryIndex ?? '0');
-      normalizeLoopPosition();
+      current = nextCurrent;
       update();
     }
+
+    scheduleScrollSettle();
   };
 
   const goToRendered = (index: number, behavior: ScrollBehavior = 'smooth'): void => {
@@ -178,6 +219,7 @@ const initGallery = (): (() => void) | null => {
 
   stack.addEventListener('mousedown', (event) => {
     event.preventDefault();
+    clearScrollSettleTimer();
     dragStartX = event.clientX;
     dragStartLeft = stack.scrollLeft;
     isDragging = true;
@@ -242,14 +284,29 @@ const initGallery = (): (() => void) | null => {
 
   hideModal();
   window.addEventListener('resize', () => {
-    normalizeLoopPosition();
-    goToRendered(currentRenderedIndex, 'auto');
+    clearScrollSettleTimer();
+
+    if (resizeFrame !== null) {
+      window.cancelAnimationFrame(resizeFrame);
+    }
+
+    resizeFrame = window.requestAnimationFrame(() => {
+      resizeFrame = null;
+      normalizeLoopPosition();
+      recenterCurrent();
+    });
   }, { signal });
 
   update();
   goToRendered(realStartIndex, 'auto');
 
   return () => {
+    clearScrollSettleTimer();
+
+    if (resizeFrame !== null) {
+      window.cancelAnimationFrame(resizeFrame);
+    }
+
     controller.abort();
     hideModal();
   };
