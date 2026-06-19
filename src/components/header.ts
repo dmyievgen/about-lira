@@ -25,7 +25,7 @@ export const renderHeader = (t: Translations, currentPath: string): string => {
         <span class="logo">
           <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" aria-hidden="true" focusable="false">
             <g fill="currentColor">
-              <path id="petal" d="M 50 4 C 43.8 18.5, 44.3 31.5, 50 48 C 55.7 31.5, 56.2 18.5, 50 4 Z"/>
+              <path id="petal" d="M 50 3.5 C 42.2 18.5, 42.8 31, 50 48 C 57.2 31, 57.8 18.5, 50 3.5 Z"/>
               <use href="#petal"/>
               <use href="#petal" transform="rotate(60 50 50)"/>
               <use href="#petal" transform="rotate(120 50 50)"/>
