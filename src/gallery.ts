@@ -49,9 +49,15 @@ export const initGallery = (): (() => void) | null => {
     document.body.classList.remove('has-gallery-modal');
   };
 
+  const getItemLeftWithinStack = (item: HTMLElement): number => {
+    const stackRect = stack.getBoundingClientRect();
+    const itemRect = item.getBoundingClientRect();
+    return stack.scrollLeft + (itemRect.left - stackRect.left);
+  };
+
   const getCenteredLeft = (index: number): number => {
     const item = items[index];
-    return Math.round(item.offsetLeft - (stack.clientWidth - item.clientWidth) / 2);
+    return Math.round(getItemLeftWithinStack(item) - (stack.clientWidth - item.clientWidth) / 2);
   };
 
   const getStableRenderedIndex = (index: number): number => {
@@ -111,10 +117,14 @@ export const initGallery = (): (() => void) | null => {
   };
 
   const syncFromScroll = (): void => {
+    const stackRect = stack.getBoundingClientRect();
+    const viewportCenter = stackRect.left + stackRect.width / 2;
+
     const nextIndex = items.reduce((closestIndex, item, index) => {
-      const viewportCenter = stack.scrollLeft + stack.clientWidth / 2;
-      const currentDistance = Math.abs(item.offsetLeft + item.clientWidth / 2 - viewportCenter);
-      const closestDistance = Math.abs(items[closestIndex].offsetLeft + items[closestIndex].clientWidth / 2 - viewportCenter);
+      const itemRect = item.getBoundingClientRect();
+      const closestRect = items[closestIndex].getBoundingClientRect();
+      const currentDistance = Math.abs(itemRect.left + itemRect.width / 2 - viewportCenter);
+      const closestDistance = Math.abs(closestRect.left + closestRect.width / 2 - viewportCenter);
       return currentDistance < closestDistance ? index : closestIndex;
     }, 0);
 
@@ -275,11 +285,13 @@ export const initGallery = (): (() => void) | null => {
       resizeFrame = null;
       normalizeLoopPosition();
       recenterCurrent();
+      window.requestAnimationFrame(syncFromScroll);
     });
   }, { signal });
 
   update();
   goToRendered(realStartIndex, 'auto');
+  window.requestAnimationFrame(syncFromScroll);
 
   return () => {
     clearScrollSettleTimer();
