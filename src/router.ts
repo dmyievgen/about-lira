@@ -14,10 +14,18 @@ let teardownGallery: (() => void) | null = null;
 let teardownContactActions: (() => void) | null = null;
 
 const routes: Record<string, PageRenderer> = {
-  '/': homePage,
-  '/about-lira': aboutLiraPage,
+  '/': aboutLiraPage,
+  '/about-performer': homePage,
   '/donate': donatePage,
   '/contact': contactPage,
+};
+
+const routeAliases: Record<string, keyof typeof routes> = {
+  '/': '/',
+  '/about-lira': '/',
+  '/about-performer': '/about-performer',
+  '/donate': '/donate',
+  '/contact': '/contact',
 };
 
 const normalizePath = (path: string): string => {
@@ -36,11 +44,11 @@ const normalizePath = (path: string): string => {
 const getCurrentPath = (): string => {
   const hashPath = normalizePath(window.location.hash);
   if (hashPath !== '/') {
-    return routes[hashPath] ? hashPath : '/';
+    return routeAliases[hashPath] ?? '/';
   }
 
   const pathname = normalizePath(window.location.pathname);
-  return routes[pathname] ? pathname : '/';
+  return routeAliases[pathname] ?? '/';
 };
 
 export const navigate = (path: string): void => {

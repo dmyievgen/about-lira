@@ -2,8 +2,8 @@ import type { Translations } from './types';
 
 export const uk: Translations = {
   nav: {
-    home: 'Про виконавця',
     aboutLira: 'Про ліру',
+    aboutPerformer: 'Про виконавця',
     donate: 'Донат',
     contact: 'Контакти',
   },

@@ -2,8 +2,8 @@ import type { Translations } from '../i18n/types';
 import { getLang } from '../i18n';
 
 const navLinks: Array<{ href: string; key: keyof Translations['nav'] }> = [
-  { href: '/', key: 'home' },
-  { href: '/about-lira', key: 'aboutLira' },
+  { href: '/', key: 'aboutLira' },
+  { href: '/about-performer', key: 'aboutPerformer' },
   { href: '/donate', key: 'donate' },
   { href: '/contact', key: 'contact' },
 ];

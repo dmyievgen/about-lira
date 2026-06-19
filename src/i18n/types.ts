@@ -1,7 +1,7 @@
 export type Translations = {
   nav: {
-    home: string;
     aboutLira: string;
+    aboutPerformer: string;
     donate: string;
     contact: string;
   };
