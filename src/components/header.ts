@@ -15,7 +15,7 @@ export const renderHeader = (t: Translations, currentPath: string): string => {
   const links = navLinks
     .map(({ href, key }) => {
       const isActive = href === currentPath ? ' is-active' : '';
-      return `<a href="${href}" class="nav__link${isActive}" data-link>${t.nav[key]}</a>`;
+      return `<a href="#${href}" class="nav__link${isActive}" data-link data-route="${href}">${t.nav[key]}</a>`;
     })
     .join('');
 

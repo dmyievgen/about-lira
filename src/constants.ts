@@ -1,4 +1,4 @@
-export const instagramUrl = 'https://www.instagram.com/test/';
+export const instagramUrl = 'https://www.instagram.com/evko_dmy/';
 export const monobankaUrl = 'https://www.google.com/?hl=uk';
 export const payPalUrl = 'https://www.google.com/?hl=uk';
-export const email = 'email@example.com';
+export const email = 'dmyievgen@gmail.com';

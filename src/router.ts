@@ -18,8 +18,38 @@ const routes: Record<string, PageRenderer> = {
   '/contact': contactPage,
 };
 
+const normalizePath = (path: string): string => {
+  const cleanedPath = path.replace(/^#/, '').split('?')[0]?.trim() ?? '';
+
+  if (!cleanedPath || cleanedPath === '/') {
+    return '/';
+  }
+
+  const withLeadingSlash = cleanedPath.startsWith('/') ? cleanedPath : `/${cleanedPath}`;
+  const normalized = withLeadingSlash.replace(/\/+$/, '');
+
+  return normalized || '/';
+};
+
+const getCurrentPath = (): string => {
+  const hashPath = normalizePath(window.location.hash);
+  if (hashPath !== '/') {
+    return routes[hashPath] ? hashPath : '/';
+  }
+
+  const pathname = normalizePath(window.location.pathname);
+  return routes[pathname] ? pathname : '/';
+};
+
 export const navigate = (path: string): void => {
-  window.history.pushState({}, '', path);
+  const normalizedPath = normalizePath(path);
+  const nextHash = `#${normalizedPath}`;
+
+  if (window.location.hash !== nextHash) {
+    window.location.hash = nextHash;
+    return;
+  }
+
   render();
 };
 
@@ -28,7 +58,7 @@ export const render = (): void => {
   teardownGallery = null;
 
   const t = getTranslations();
-  const currentPath = window.location.pathname;
+  const currentPath = getCurrentPath();
   const pageRenderer = routes[currentPath] ?? routes['/'];
   const app = document.getElementById('app')!;
 
@@ -44,7 +74,7 @@ export const render = (): void => {
   app.querySelectorAll<HTMLAnchorElement>('[data-link]').forEach((link) => {
     link.addEventListener('click', (e) => {
       e.preventDefault();
-      navigate(link.getAttribute('href') ?? '/');
+      navigate(link.dataset.route ?? '/');
     });
   });
 
