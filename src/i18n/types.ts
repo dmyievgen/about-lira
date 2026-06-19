@@ -6,10 +6,36 @@ export type Translations = {
     contact: string;
   };
   pages: {
-    home: { title: string };
-    aboutLira: { title: string };
-    donate: { title: string };
-    contact: { title: string };
+    home: {
+      title: string;
+      bio1: string;
+      bio2: string;
+      bio3: string;
+      bio4: string;
+      ideaTitle: string;
+      idea1: string;
+      idea2: string;
+      idea3: string;
+      genres: string;
+    };
+    aboutLira: {
+      title: string;
+      p1: string;
+      p2: string;
+      p3: string;
+      p4: string;
+      p5: string;
+    };
+    donate: {
+      title: string;
+      p1: string;
+    };
+    contact: {
+      title: string;
+      p1: string;
+      p2: string;
+      p3: string;
+    };
   };
   test: string;
 };

@@ -1,5 +1,7 @@
 import type { Translations } from '../i18n/types';
 
 export const contactPage = (t: Translations): string => `
-  <h1 class="page__title">${t.pages.contact.title}</h1>
+  <p>${t.pages.contact.p1}</p>
+  <p>${t.pages.contact.p2}</p>
+  <p>${t.pages.contact.p3}</p>
 `;

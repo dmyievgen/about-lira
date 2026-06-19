@@ -6,6 +6,7 @@ $color-bg: #fff;
 $color-text: #111;
 $color-muted: #888;
 $color-border: #e5e5e5;
+$color-logo: #111;
 $font: system-ui, -apple-system, sans-serif;
 $header-height: 56px;
 
@@ -51,6 +52,20 @@ body {
     display: flex;
     align-items: center;
     gap: 12px;
+  }
+}
+
+// Logo
+.logo {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  color: $color-logo;
+
+  svg {
+    display: block;
+    width: 28px;
+    height: 28px;
   }
 }
 
