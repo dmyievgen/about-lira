@@ -11,7 +11,6 @@ export type Translations = {
       bio1: string;
       bio2: string;
       bio3: string;
-      bio4: string;
       ideaTitle: string;
       idea1: string;
       idea2: string;

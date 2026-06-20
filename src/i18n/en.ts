@@ -13,7 +13,6 @@ export const en: Translations = {
 			bio1: 'I am Ievgen Dmytrychenko — an IT specialist and amateur musician. I have played various kinds of music, but in recent years I have focused on Ukrainian traditional music.',
 			bio2: 'For many years, I studied the living tradition of the sopilka and the hurdy-gurdy in the Dnipro Ukraine region. I undertook around a dozen field trips to the Poltava, Sumy, Cherkasy, and other regions in search of the last non-stage sopilka players and their instruments.',
 			bio3: 'I began playing the lira in 2025.',
-			bio4: 'As far as possible, I strive to bring the sound of these songs and melodies closer to the sound ideal of the lirnyky of the past — without the external influence of modern musical genres.',
 			ideaTitle: 'Creative plans:',
 			idea1: 'to recreate the sound of the music of historical lirnyky as authentically as possible;',
 			idea2: 'to promote a conservative approach to performing traditional lira music;',

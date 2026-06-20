@@ -13,7 +13,6 @@ export const homePage = (t: Translations): string => `
         <p>${t.pages.home.bio1}</p>
         <p>${t.pages.home.bio2}</p>
         <p>${t.pages.home.bio3}</p>
-        <p>${t.pages.home.bio4}</p>
         <p class="page-text__label">${t.pages.home.ideaTitle}</p>
         <ul>
           <li>${t.pages.home.idea1}</li>

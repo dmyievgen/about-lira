@@ -49,10 +49,10 @@ export const aboutLiraPage = (t: Translations): string => `
       <div class="gallery__controls">
         <button class="gallery__btn" type="button" data-gallery-prev aria-label="Previous image">&lt;</button>
         <div class="gallery__dots" aria-label="Gallery navigation">
-          <button class="gallery__dot is-active" type="button" data-gallery-dot="0">01</button>
-          <button class="gallery__dot" type="button" data-gallery-dot="1">02</button>
-          <button class="gallery__dot" type="button" data-gallery-dot="2">03</button>
-          <button class="gallery__dot" type="button" data-gallery-dot="3">04</button>
+          <button class="gallery__dot is-active" type="button" data-gallery-dot="0" aria-label="Image 1"></button>
+          <button class="gallery__dot" type="button" data-gallery-dot="1" aria-label="Image 2"></button>
+          <button class="gallery__dot" type="button" data-gallery-dot="2" aria-label="Image 3"></button>
+          <button class="gallery__dot" type="button" data-gallery-dot="3" aria-label="Image 4"></button>
         </div>
         <button class="gallery__btn" type="button" data-gallery-next aria-label="Next image">&gt;</button>
       </div>
