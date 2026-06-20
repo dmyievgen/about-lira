@@ -31,7 +31,7 @@ export const en: Translations = {
 		},
 		donate: {
 			title: 'Donate',
-			p1: 'If you would like to support my work with a donation, you can do so through the following services:',
+			p1: 'If you would like to support my musical and research work, you can make a donation through the following services:',
 			p2: 'PayPal',
 			p3: 'MONOBANKA',
 		},
