@@ -28,17 +28,17 @@ export const contactPage = (t: Translations): string => `
           <span class="contact-list__label">${t.pages.contact.p2}</span>
           <span class="contact-list__value-group">
             <a class="contact-list__value" href="${instagramUrl}" target="_blank" rel="noreferrer">${instagramUrl}</a>
-            ${renderCopyButton(instagramUrl, t)}
           </span>
         </p>
         <p class="contact-list__item">
           <span class="contact-list__label">${t.pages.contact.p3}</span>
           <span class="contact-list__value-group">
             <a class="contact-list__value" href="mailto:${email}">${email}</a>
-            ${renderCopyButton(email, t)}
           </span>
         </p>
       </div>
     </div>
   </section>
 `;
+
+//             ${renderCopyButton(email, t)}
