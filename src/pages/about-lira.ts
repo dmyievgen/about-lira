@@ -14,10 +14,10 @@ export const aboutLiraPage = (t: Translations): string => `
   <section class="page page--about">
     <div class="archive-panel page-text">
       <p>${t.pages.aboutLira.p1}</p>
+      <p>${t.pages.aboutLira.p2}</p>
       <figure class="about-lira__example document-photo">
         <img src="${liraExampleImage}" alt="${t.pages.aboutLira.title}">
       </figure>
-      <p>${t.pages.aboutLira.p2}</p>
       <p>${t.pages.aboutLira.p3}</p>
       <p>${t.pages.aboutLira.p4}</p>
       <p>${t.pages.aboutLira.p5}</p>
