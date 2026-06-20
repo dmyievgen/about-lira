@@ -23,7 +23,7 @@ const copyTextToClipboard = async (value: string): Promise<void> => {
 };
 
 export const initContactActions = (): (() => void) | null => {
-  const buttons = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-copy-email]'));
+  const buttons = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-copy-value]'));
   if (buttons.length === 0) return null;
 
   const controller = new AbortController();
@@ -48,13 +48,13 @@ export const initContactActions = (): (() => void) | null => {
   };
 
   buttons.forEach((button) => {
-    const email = button.dataset.copyEmail ?? '';
-    if (!email) return;
+    const value = button.dataset.copyValue ?? '';
+    if (!value) return;
 
     button.addEventListener('click', () => {
       void (async () => {
         try {
-          await copyTextToClipboard(email);
+          await copyTextToClipboard(value);
           setCopiedState(button, true);
           clearHideTimer(button);
 

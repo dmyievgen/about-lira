@@ -40,7 +40,7 @@ export const en: Translations = {
 			p1: 'Contact:',
 			p2: 'Instagram',
 			p3: 'Email',
-			copy: 'Copy email',
+			copy: 'Copy',
 			copied: 'Copied',
 		},
 	},

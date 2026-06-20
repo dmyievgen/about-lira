@@ -40,7 +40,7 @@ export const uk: Translations = {
       p1: 'Контакти:',
       p2: 'Instagram',
       p3: 'Email',
-      copy: 'Скопіювати email',
+      copy: 'Скопіювати',
       copied: 'Скопійовано',
     },
   },
