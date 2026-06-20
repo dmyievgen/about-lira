@@ -8,6 +8,17 @@ const navLinks: Array<{ href: string; key: keyof Translations['nav'] }> = [
   { href: '/contact', key: 'contact' },
 ];
 
+const logoSvg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="28" height="28" aria-hidden="true">
+  <g fill="currentColor">
+    <path id="hl-p" d="M 50 3.5 C 42.2 18.5, 42.8 31, 50 48 C 57.2 31, 57.8 18.5, 50 3.5 Z"/>
+    <use href="#hl-p" transform="rotate(60 50 50)"/>
+    <use href="#hl-p" transform="rotate(120 50 50)"/>
+    <use href="#hl-p" transform="rotate(180 50 50)"/>
+    <use href="#hl-p" transform="rotate(240 50 50)"/>
+    <use href="#hl-p" transform="rotate(300 50 50)"/>
+  </g>
+</svg>`;
+
 export const renderHeader = (t: Translations, currentPath: string): string => {
   const lang = getLang();
   const otherLang = lang === 'uk' ? 'EN' : 'UK';
@@ -22,6 +33,7 @@ export const renderHeader = (t: Translations, currentPath: string): string => {
   return `
     <header class="header">
       <div class="container">
+        <a class="header__logo" href="#/" aria-label="На головну" data-link data-route="/">${logoSvg}</a>
         <nav class="nav">${links}</nav>
         <button class="lang-switch">${otherLang}</button>
       </div>
