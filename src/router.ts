@@ -4,6 +4,7 @@ import { updateDocumentMetadata } from './seo';
 import { renderHeader } from './components/header';
 import { initContactActions } from './contact-actions';
 import { initGallery } from './gallery';
+import { initMobileMenu } from './mobile-menu';
 import { homePage } from './pages/home';
 import { aboutLiraPage } from './pages/about-lira';
 import { donatePage } from './pages/donate';
@@ -13,6 +14,7 @@ type PageRenderer = (t: Translations) => string;
 
 let teardownGallery: (() => void) | null = null;
 let teardownContactActions: (() => void) | null = null;
+let teardownMobileMenu: (() => void) | null = null;
 
 const routes: Record<string, PageRenderer> = {
   '/': aboutLiraPage,
@@ -74,6 +76,8 @@ export const navigate = (path: string): void => {
 };
 
 export const render = (): void => {
+  teardownMobileMenu?.();
+  teardownMobileMenu = null;
   teardownContactActions?.();
   teardownContactActions = null;
   teardownGallery?.();
@@ -110,6 +114,7 @@ export const render = (): void => {
 
   teardownContactActions = initContactActions();
   teardownGallery = initGallery();
+  teardownMobileMenu = initMobileMenu();
 };
 
 migrateLegacyHashRoute();
