@@ -1,5 +1,6 @@
 import type { Translations } from '../i18n/types';
 import { getLang } from '../i18n';
+import { monobankaUrl } from '../constants';
 
 const navLinks: Array<{ href: string; key: keyof Translations['nav'] }> = [
   { href: '/', key: 'aboutLira' },
@@ -37,7 +38,7 @@ export const renderHeader = (t: Translations, currentPath: string): string => {
   const mobileLinks = renderLinks('mobile-nav__link');
   const mobileDonateLink = currentPath === '/donate'
     ? ''
-    : `<a class="mobile-donate-link" href="/donate/" data-link data-route="/donate">${t.nav.donateCta}</a>`;
+    : `<a class="mobile-donate-link" href="${monobankaUrl}" target="_blank" rel="noreferrer">${t.nav.donateCta}</a>`;
 
   return `
     <header class="header">
