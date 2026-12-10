@@ -6,7 +6,7 @@
     "aboutLira": "Про ліру",
     "aboutPerformer": "Про виконавця",
     "donate": "Донат",
-    "donateCta": "Посилання на банку тут",
+    "donateCta": "Посилання на Монобанку",
     "contact": "Контакти"
   },
   "en": {
@@ -16,7 +16,7 @@
     "aboutLira": "About Lira",
     "aboutPerformer": "About Performer",
     "donate": "Donate",
-    "donateCta": "Donation link here",
+    "donateCta": "Monobank donate link",
     "contact": "Contact"
   }
 }
