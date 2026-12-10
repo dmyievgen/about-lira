@@ -1,9 +1,12 @@
 export type Translations = {
   nav: {
     label: string;
+    open: string;
+    close: string;
     aboutLira: string;
     aboutPerformer: string;
     donate: string;
+    donateCta: string;
     contact: string;
   };
   pages: {
