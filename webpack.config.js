@@ -6,7 +6,7 @@ const { siteUrl } = require('./src/site-config.json');
 const navigation = require('./src/i18n/navigation.json');
 
 const isDev = process.env.NODE_ENV !== 'production';
-const socialImageUrl = `${siteUrl}/public/about-lira/lira-example.png`;
+const socialImageUrl = `${siteUrl}/public/about-lira/lira-example.webp`;
 const injectSiteUrl = (content) => content.toString().replaceAll('{{SITE_URL}}', siteUrl);
 
 const pages = [
