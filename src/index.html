@@ -3,12 +3,62 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex" />
-    <meta name="googlebot" content="noindex, nofollow, noarchive, nosnippet, noimageindex" />
-    <link rel="icon" type="image/svg+xml" href="./public/favicon.svg" />
-    <title>About the Ukrainian Lira</title>
+    <meta name="description" content="<%= htmlWebpackPlugin.options.pageDescription %>" />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+    <link rel="canonical" href="<%= htmlWebpackPlugin.options.canonicalUrl %>" />
+    <link rel="icon" type="image/svg+xml" href="/public/favicon.svg" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Українська колісна ліра" />
+    <meta property="og:locale" content="uk_UA" />
+    <meta property="og:title" content="<%= htmlWebpackPlugin.options.pageTitle %>" />
+    <meta property="og:description" content="<%= htmlWebpackPlugin.options.pageDescription %>" />
+    <meta property="og:url" content="<%= htmlWebpackPlugin.options.canonicalUrl %>" />
+    <meta property="og:image" content="<%= htmlWebpackPlugin.options.socialImageUrl %>" />
+    <meta property="og:image:alt" content="Українська колісна ліра" />
+    <meta property="og:image:width" content="1509" />
+    <meta property="og:image:height" content="1042" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="<%= htmlWebpackPlugin.options.pageTitle %>" />
+    <meta name="twitter:description" content="<%= htmlWebpackPlugin.options.pageDescription %>" />
+    <meta name="twitter:image" content="<%= htmlWebpackPlugin.options.socialImageUrl %>" />
+    <meta name="twitter:image:alt" content="Українська колісна ліра" />
+    <title><%= htmlWebpackPlugin.options.pageTitle %></title>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebSite",
+        "name": "Українська колісна ліра",
+        "alternateName": "The Ukrainian Lira",
+        "url": "<%= htmlWebpackPlugin.options.siteUrl %>/",
+        "inLanguage": ["uk", "en"],
+        "about": {
+          "@type": "Thing",
+          "name": "Українська колісна ліра",
+          "alternateName": "Ukrainian hurdy-gurdy"
+        }
+      }
+    </script>
   </head>
   <body>
-    <div id="app"></div>
+    <div id="app">
+      <header class="header">
+        <div class="container">
+          <nav class="nav" aria-label="<%= htmlWebpackPlugin.options.initialNavigation.label %>">
+            <a class="nav__link" href="/"><%= htmlWebpackPlugin.options.initialNavigation.aboutLira %></a>
+            <a class="nav__link" href="/about-performer/"><%= htmlWebpackPlugin.options.initialNavigation.aboutPerformer %></a>
+            <a class="nav__link" href="/donate/"><%= htmlWebpackPlugin.options.initialNavigation.donate %></a>
+            <a class="nav__link" href="/contact/"><%= htmlWebpackPlugin.options.initialNavigation.contact %></a>
+          </nav>
+        </div>
+      </header>
+      <main class="main">
+        <div class="container">
+          <section class="page archive-panel page-text">
+            <h1 class="page-title"><%= htmlWebpackPlugin.options.initialHeading %></h1>
+            <p><%= htmlWebpackPlugin.options.pageDescription %></p>
+          </section>
+        </div>
+      </main>
+    </div>
   </body>
 </html>

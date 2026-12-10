@@ -13,10 +13,11 @@ const liraExampleImage = publicAssetPath('about-lira/lira-example.png');
 export const aboutLiraPage = (t: Translations): string => `
   <section class="page page--about">
     <div class="archive-panel page-text">
+      <h1 class="page-title">${t.pages.aboutLira.title}</h1>
       <p>${t.pages.aboutLira.p1}</p>
       <p>${t.pages.aboutLira.p2}</p>
       <figure class="about-lira__example document-photo">
-        <img src="${liraExampleImage}" alt="${t.pages.aboutLira.title}">
+        <img src="${liraExampleImage}" alt="${t.pages.aboutLira.title}" width="1509" height="1042" fetchpriority="high" decoding="async">
       </figure>
       <p>${t.pages.aboutLira.p3}</p>
       <p>${t.pages.aboutLira.p4}</p>
@@ -27,22 +28,22 @@ export const aboutLiraPage = (t: Translations): string => `
       <div class="gallery__stack" id="gallery-stack">
         <figure class="gallery__item" data-pos="0">
           <div class="gallery__photo">
-            <img src="${galleryImages[0]}" alt="${t.pages.aboutLira.title} 1">
+            <img src="${galleryImages[0]}" alt="${t.pages.aboutLira.title} 1" width="1135" height="1436" loading="lazy" decoding="async">
           </div>
         </figure>
         <figure class="gallery__item" data-pos="1">
           <div class="gallery__photo">
-            <img src="${galleryImages[1]}" alt="${t.pages.aboutLira.title} 2">
+            <img src="${galleryImages[1]}" alt="${t.pages.aboutLira.title} 2" width="800" height="559" loading="lazy" decoding="async">
           </div>
         </figure>
         <figure class="gallery__item" data-pos="2">
           <div class="gallery__photo">
-            <img src="${galleryImages[2]}" alt="${t.pages.aboutLira.title} 3">
+            <img src="${galleryImages[2]}" alt="${t.pages.aboutLira.title} 3" width="547" height="800" loading="lazy" decoding="async">
           </div>
         </figure>
         <figure class="gallery__item" data-pos="3">
           <div class="gallery__photo">
-            <img src="${galleryImages[3]}" alt="${t.pages.aboutLira.title} 4">
+            <img src="${galleryImages[3]}" alt="${t.pages.aboutLira.title} 4" width="500" height="777" loading="lazy" decoding="async">
           </div>
         </figure>
       </div>

@@ -202,6 +202,11 @@ a {
 }
 
 .page-text {
+  .page-title + p,
+  .page-title + .contact-list {
+    margin-top: 1rem;
+  }
+
   p + p,
   p + ul,
   ul + p {
@@ -220,6 +225,14 @@ a {
   li + li {
     margin-top: 0.55rem;
   }
+}
+
+.page-title {
+  font-family: $font-ui;
+  font-size: clamp(1.35rem, 4vw, 2rem);
+  font-weight: 500;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
 }
 
 .page-text__label {

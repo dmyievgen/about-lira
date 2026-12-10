@@ -7,9 +7,10 @@ export const homePage = (t: Translations): string => `
   <section class="page page--home">
     <div class="home-hero archive-panel">
       <figure class="home-hero__photo document-photo">
-        <img src="${performerPhotoPath}" alt="${t.pages.home.title}">
+        <img src="${performerPhotoPath}" alt="${t.pages.home.title}" width="917" height="1000" decoding="async">
       </figure>
       <div class="home-hero__text page-text">
+        <h1 class="page-title">${t.pages.home.title}</h1>
         <p>${t.pages.home.bio1}</p>
         <p>${t.pages.home.bio2}</p>
         <p>${t.pages.home.bio3}</p>

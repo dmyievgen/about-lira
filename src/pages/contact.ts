@@ -23,6 +23,7 @@ const renderCopyButton = (value: string, t: Translations): string => `
 export const contactPage = (t: Translations): string => `
   <section class="page">
     <div class="archive-panel page-text">
+      <h1 class="page-title">${t.pages.contact.title}</h1>
       <div class="contact-list">
         <p class="contact-list__item">
           <span class="contact-list__label">${t.pages.contact.p2}</span>

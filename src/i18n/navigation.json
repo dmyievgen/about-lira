@@ -1,0 +1,16 @@
+{
+  "uk": {
+    "label": "Основна навігація",
+    "aboutLira": "Про ліру",
+    "aboutPerformer": "Про виконавця",
+    "donate": "Донат",
+    "contact": "Контакти"
+  },
+  "en": {
+    "label": "Main navigation",
+    "aboutLira": "About Lira",
+    "aboutPerformer": "About Performer",
+    "donate": "Donate",
+    "contact": "Contact"
+  }
+}
