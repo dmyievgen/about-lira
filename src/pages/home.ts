@@ -1,7 +1,7 @@
 import type { Translations } from '../i18n/types';
 import { publicAssetPath } from '../constants';
 
-const performerPhotoPath = publicAssetPath('homepage/me.png');
+const performerPhotoPath = publicAssetPath('homepage/me.webp');
 
 export const homePage = (t: Translations): string => `
   <section class="page page--home">

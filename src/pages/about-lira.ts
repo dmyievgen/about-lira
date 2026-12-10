@@ -2,13 +2,13 @@ import type { Translations } from '../i18n/types';
 import { publicAssetPath } from '../constants';
 
 const galleryImages = [
-  publicAssetPath('about-lira/gallery/1.png'),
-  publicAssetPath('about-lira/gallery/2.jpg'),
-  publicAssetPath('about-lira/gallery/3.jpg'),
-  publicAssetPath('about-lira/gallery/4.jpg'),
+  publicAssetPath('about-lira/gallery/1.webp'),
+  publicAssetPath('about-lira/gallery/2.webp'),
+  publicAssetPath('about-lira/gallery/3.webp'),
+  publicAssetPath('about-lira/gallery/4.webp'),
 ];
 
-const liraExampleImage = publicAssetPath('about-lira/lira-example.png');
+const liraExampleImage = publicAssetPath('about-lira/lira-example.webp');
 
 export const aboutLiraPage = (t: Translations): string => `
   <section class="page page--about">
