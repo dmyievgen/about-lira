@@ -1,5 +1,6 @@
 export type Translations = {
   nav: {
+    label: string;
     aboutLira: string;
     aboutPerformer: string;
     donate: string;
@@ -8,6 +9,7 @@ export type Translations = {
   pages: {
     home: {
       title: string;
+      metaDescription: string;
       bio1: string;
       bio2: string;
       bio3: string;
@@ -19,6 +21,7 @@ export type Translations = {
     };
     aboutLira: {
       title: string;
+      metaDescription: string;
       galleryTitle: string;
       p1: string;
       p2: string;
@@ -28,12 +31,14 @@ export type Translations = {
     };
     donate: {
       title: string;
+      metaDescription: string;
       p1: string;
       p2: string;
       p3: string;
     };
     contact: {
       title: string;
+      metaDescription: string;
       p1: string;
       p2: string;
       p3: string;

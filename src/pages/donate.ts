@@ -4,6 +4,7 @@ import { monobankaUrl, payPalUrl } from '../constants';
 export const donatePage = (t: Translations): string => `
   <section class="page">
     <div class="archive-panel page-text">
+      <h1 class="page-title">${t.pages.donate.title}</h1>
       <p>${t.pages.donate.p1}</p>
       <div class="donate-links">
         <a class="donate-link" href="${monobankaUrl}" target="_blank" rel="noreferrer">

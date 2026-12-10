@@ -1,5 +1,6 @@
 import type { Translations } from './i18n/types';
-import { getTranslations, toggleLang } from './i18n';
+import { getLang, getTranslations, toggleLang } from './i18n';
+import { updateDocumentMetadata } from './seo';
 import { renderHeader } from './components/header';
 import { initContactActions } from './contact-actions';
 import { initGallery } from './gallery';
@@ -42,25 +43,34 @@ const normalizePath = (path: string): string => {
 };
 
 const getCurrentPath = (): string => {
-  const hashPath = normalizePath(window.location.hash);
-  if (hashPath !== '/') {
-    return routeAliases[hashPath] ?? '/';
-  }
-
   const pathname = normalizePath(window.location.pathname);
   return routeAliases[pathname] ?? '/';
 };
 
+const routeUrl = (path: string): string => path === '/' ? '/' : `${path}/`;
+
+const migrateLegacyHashRoute = (): void => {
+  if (!window.location.hash.startsWith('#/')) return;
+
+  const hashPath = normalizePath(window.location.hash);
+  const route = routeAliases[hashPath];
+
+  if (route) {
+    window.history.replaceState(null, '', routeUrl(route));
+  }
+};
+
 export const navigate = (path: string): void => {
   const normalizedPath = normalizePath(path);
-  const nextHash = `#${normalizedPath}`;
+  const route = routeAliases[normalizedPath] ?? '/';
+  const nextUrl = routeUrl(route);
 
-  if (window.location.hash !== nextHash) {
-    window.location.hash = nextHash;
-    return;
+  if (window.location.pathname !== nextUrl) {
+    window.history.pushState(null, '', nextUrl);
   }
 
   render();
+  window.scrollTo({ top: 0, behavior: 'auto' });
 };
 
 export const render = (): void => {
@@ -74,6 +84,8 @@ export const render = (): void => {
   const pageRenderer = routes[currentPath] ?? routes['/'];
   const app = document.getElementById('app')!;
 
+  updateDocumentMetadata(t, getLang(), currentPath);
+
   app.innerHTML = `
     ${renderHeader(t, currentPath)}
     <main class="main">
@@ -85,6 +97,7 @@ export const render = (): void => {
 
   app.querySelectorAll<HTMLAnchorElement>('[data-link]').forEach((link) => {
     link.addEventListener('click', (e) => {
+      if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
       e.preventDefault();
       navigate(link.dataset.route ?? '/');
     });
@@ -98,3 +111,5 @@ export const render = (): void => {
   teardownContactActions = initContactActions();
   teardownGallery = initGallery();
 };
+
+migrateLegacyHashRoute();
